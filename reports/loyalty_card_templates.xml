@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--
+    <record id="paperformat_loyalty_custom" model="report.paperformat">
+    <field name="name">Loyalty Card Format</field>
+    <field name="default" eval="False"/>
+    <field name="format">custom</field>
+    <field name="page_height">1241</field>
+    <field name="page_width">1747</field>
+    <field name="orientation">Landscape</field>
+    <field name="margin_top">0</field>
+    <field name="margin_bottom">0</field>
+    <field name="margin_left">0</field>
+    <field name="margin_right">0</field>
+    <field name="header_line" eval="False"/>
+    <field name="header_spacing">0</field>
+    <field name="dpi">96</field>
+</record>
+-->
+
+
+
+    <!-- ===== Coupon Card Report ===== -->
+    <template id="custom_coupon_report">
+        <t t-call="web.basic_layout">
+            <main>
+                <t t-foreach="docs" t-as="o">
+                    <div style="position:relative; text-align:center; page-break-after:always;">
+                        <!-- Background image -->
+                        <t t-if="o.custom_coupon_image">
+                            <img t-att-src="'/web/image/loyalty.card/%s/custom_coupon_image' % o.id"
+                                 style="width:100%; max-height:1241x; object-fit:cover;"/>
+
+<!--
+                            <img t-att-src="'/web/image/loyalty.card/%s/custom_coupon_image' % o.id"
+                                 style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover;"/>
+-->
+
+                        </t>
+
+
+                        <t t-else="">
+                            <img src="/custom_loyalty_cards/static/img/coupon_code.jpg"
+                                 style="width:100%; max-height:700px; object-fit:cover;"/>
+                        </t>
+
+                        <!-- Overlay text in grey -->
+                        <div style="position:absolute; left:10%; top:10%; transform:translate(-20%,-20%); text-align:center; color:white;">
+                            <!--                            <h2 style="margin:0;">COUPON CODE</h2>-->
+                            <img t-att-src="'/report/barcode/QR/' + o.code"
+                                 style="margin-top:60px; margin-left:110px; width:100px; height:100px;" alt="QR Code"/>
+                            <h6 style="margin-left:110px; margin-top:18px;"><t t-esc="o.code"/></h6>
+
+<!--                            <div style="margin-left:70px;">
+                                <t t-if="o.expiration_date">
+                                    Valid until: <t t-esc="o.expiration_date"/>
+                                </t>
+                                <t t-else="">No expiry</t>
+                            </div>-->
+                            <div style="margin-top:25px; margin-left:110px;">
+                                <span t-field="o.code"
+                                      t-options="{'widget':'barcode','width':250,'height':70}"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </main>
+        </t>
+    </template>
+
+
+
+    <!-- ===== Gift Card Report ===== -->
+<!--
+    <template id="custom_gift_report">
+        <t t-call="web.basic_layout">
+            <main>
+                <t t-foreach="docs" t-as="o">
+                    <div style="position:relative; text-align:center; page-break-after:always;">
+                        &lt;!&ndash; Background image &ndash;&gt;
+                        <t t-if="o.custom_gift_image">
+                            <img t-att-src="'/web/image/loyalty.card/%s/custom_gift_image' % o.id"
+                                 style="width:100%; max-height:900px; object-fit:cover;"/>
+                        </t>
+                        <t t-else="">
+                            <img src="/custom_loyalty_cards/static/img/gift_card.jpg"
+                                 style="width:100%; max-height:900px; object-fit:cover;"/>
+                        </t>
+
+                        &lt;!&ndash; Overlay text in grey &ndash;&gt;
+                        <div style="position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); text-align:center; color:grey;">
+                            <h2 style="margin:0;">GIFT CARD</h2>
+                            <h1 style="margin:0;"><t t-esc="o.points_display or ''"/></h1>
+                            <div>Code: <t t-esc="o.code"/></div>
+                            <div>
+                                <t t-if="o.expiration_date">
+                                    Expires: <t t-esc="o.expiration_date"/>
+                                </t>
+                                <t t-else="">No expiry</t>
+                            </div>
+                            <div style="margin-top:16px;">
+                                <img t-att-src="'/report/barcode/Code128/'+o.code"
+                                     style="width:400px; height:75px;" alt="Barcode"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </main>
+        </t>
+    </template>
+-->
+
+    <template id="custom_gift_report">
+    <t t-call="web.basic_layout">
+        <main>
+            <t t-foreach="docs" t-as="o">
+                <div style="position:relative; text-align:center; page-break-after:always;">
+                    <!-- Background image -->
+                    <t t-if="o.custom_gift_image">
+                        <img t-att-src="'/web/image/loyalty.card/%s/custom_gift_image' % o.id"
+                             style="width:100%; max-height:900px; object-fit:cover;"/>
+                    </t>
+                    <t t-else="">
+                        <img src="/custom_loyalty_cards/static/img/gift_card.jpg"
+                             style="width:100%; max-height:900px; object-fit:cover;"/>
+                    </t>
+
+
+
+                    <!-- Overlay text -->
+                    <div style="position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); text-align:center; color:grey;">
+                       <!-- <h2 style="margin:0;">GIFT CARD</h2>-->
+<!--                        <h1 style="margin:0;"><t t-esc="o.points_display or ''"/></h1>-->
+
+                    <!-- Discount percentage -->
+                    <div style="font-size:50px; margin-left:-65px; margin-top:-90px; color:white;">
+                        <t t-if="o.discount_percentage">
+                             <t t-esc="int(o.discount_percentage)"/>%
+<!--                            <t t-esc="o.discount_percentage"/>%-->
+                        </t>
+                        <t t-else="">No Discount</t>
+                    </div>
+
+
+
+<!--                        <div>Code: <t t-esc="o.code"/></div>-->
+                        <div style="font-size:20px; margin-left:-75px; margin-top:155px; color:white;">
+<!--                            <t t-if="o.expiration_date">
+                                <t t-esc="o.expiration_date"/>
+                            </t>-->
+
+                            <t t-if="o.expiration_date">
+                                <span t-field="o.expiration_date" t-options="{'widget': 'date', 'format': 'dd MMMM yyyy'}"/>
+                            </t>
+                            <t t-else="">No expiry</t>
+                        </div>
+
+<!--                         Expires:-->
+                        <!--
+                        <div style="margin-top:16px;">
+                            <img t-att-src="'/report/barcode/Code128/'+o.code"
+                                 style="width:400px; height:75px;" alt="Barcode"/>
+                        </div>
+-->
+
+
+                    </div>
+                </div>
+            </t>
+        </main>
+    </t>
+</template>
+
+
+
+
+
+
+
+
+
+
+    <!-- ===== Report Actions ===== -->
+<!--
+    <record id="action_custom_coupon_report" model="ir.actions.report">
+        <field name="name">Custom Coupon Card</field>
+        <field name="model">loyalty.card</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_loyalty_cards.custom_coupon_report</field>
+        <field name="report_file">custom_loyalty_cards.custom_coupon_report</field>
+        <field name="binding_model_id" ref="loyalty.model_loyalty_card"/>
+        <field name="binding_type">report</field>
+    </record>
+-->
+
+
+    <record id="action_custom_coupon_report" model="ir.actions.report">
+        <field name="name">Custom Coupon Card</field>
+        <field name="model">loyalty.card</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_loyalty_cards.custom_coupon_report</field>
+        <field name="report_file">custom_loyalty_cards.custom_coupon_report</field>
+        <field name="binding_model_id" ref="loyalty.model_loyalty_card"/>
+        <field name="binding_type">report</field>
+<!--        <field name="paperformat_id" ref="custom_loyalty_cards.paperformat_loyalty_custom"/>-->
+    </record>
+
+
+    <record id="action_custom_gift_report" model="ir.actions.report">
+        <field name="name">Custom Gift Card</field>
+        <field name="model">loyalty.card</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_loyalty_cards.custom_gift_report</field>
+        <field name="report_file">custom_loyalty_cards.custom_gift_report</field>
+        <field name="binding_model_id" ref="loyalty.model_loyalty_card"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+
+
+    <record id="view_loyalty_program_form_inherit_discount" model="ir.ui.view">
+        <field name="name">loyalty.program.form.inherit.discount</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='available_on']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+
+            <xpath expr="//div[@id='o_loyalty_program_availabilities']" position="after">
+                <group>
+                    <field name="discount_percentage"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!--
+
+    <record id="loyalty_program_view_form_inherit_sale_loyalty" model="ir.ui.view">
+        <field name="name">loyalty.program.view.form.inherit.sale.loyalty</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='available_on']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+            <xpath expr="//div[@id='o_loyalty_program_availabilities']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+            <xpath expr="//div[@id='o_loyalty_program_availabilities']" position="inside">
+                <span class="d-inline-block">
+                    <field name="sale_ok" class="w-auto me-0"/>
+                    <label for="sale_ok" class="me-3"/>
+                </span>
+            </xpath>
+        </field>
+    </record>-->
+
+
+<!--
+    <div style="margin-top:8px; font-size:18px; font-weight:bold; color:#333;">
+    Discount: <t t-esc="str(o.discount_percentage) + '%' if o.discount_percentage else 'N/A'"/>
+</div>
+-->
+
+
+</odoo>

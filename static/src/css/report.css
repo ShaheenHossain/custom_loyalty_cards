@@ -1,0 +1,22 @@
+.loyalty-card-bg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-image: url('/custom_loyalty_card/static/src/img/coupon_bg.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.coupon-text {
+    position: absolute;
+    top: 30%;
+    left: 20%;
+    text-align: center;
+    color: black;
+}
+
+.coupon-barcode {
+    position: absolute;
+    bottom: 20%;
+    left: 25%;
+}

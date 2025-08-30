@@ -1,0 +1,35 @@
+<odoo>
+    <!-- QWeb PDF Template -->
+    <template id="report_loyalty_card_custom">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="page loyalty-card-bg">
+
+                    <!-- Coupon text -->
+                    <div class="coupon-text">
+                        <h2>COUPON CODE</h2>
+                        <p><span t-field="o.coupon_code"/></p>
+                        <p>Valid until: <span t-field="o.valid_until"/></p>
+                    </div>
+
+                    <!-- Barcode -->
+                    <div class="coupon-barcode">
+                        <img t-if="o.barcode_img"
+                             t-att-src="'data:image/png;base64,%s' % o.barcode_img.decode('utf-8')"
+                             style="width: 300px; height: 80px;"/>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Report Action -->
+    <report
+        id="action_report_loyalty_card_custom"
+        string="Custom Loyalty Card"
+        model="loyalty.card"
+        report_type="qweb-pdf"
+        file="custom_loyalty_card.report_loyalty_card_custom"
+        name="custom_loyalty_card.report_loyalty_card_custom"
+    />
+</odoo>

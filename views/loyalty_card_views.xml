@@ -1,0 +1,16 @@
+<odoo>
+    <record id="view_loyalty_card_form_inherit" model="ir.ui.view">
+        <field name="name">loyalty.card.form.inherit.custom</field>
+        <field name="model">loyalty.card</field>
+        <field name="inherit_id" ref="loyalty.loyalty_card_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Attach inside <sheet> (works whether or not a <notebook> exists) -->
+            <xpath expr="//sheet" position="inside">
+                <group string="Custom Design">
+                    <field name="custom_coupon_image" widget="image"/>
+                    <field name="custom_gift_image" widget="image"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
